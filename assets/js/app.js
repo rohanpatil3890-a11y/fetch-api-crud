@@ -133,6 +133,10 @@ function onsubmitEvent(eve) {
                         </div>
         `;
             postContainer.append(card);
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+            card.classList.add("cardScrolle");
+            setTimeout(() => card.classList.remove("cardScrolle"), 1400);
+            snackbar("New post is Created Successfully!!!","success");
         })
         .catch(err => {
             snackbar(err, "error")
@@ -221,6 +225,13 @@ function onEdit(ele) {
 
             submitBtn.classList.add("d-none");
             updateBtn.classList.remove("d-none");
+
+             const selectCard = ele.closest(".card");
+             const removeBtn = selectCard.querySelector(".btn-outline-danger");
+             if(removeBtn) removeBtn.classList.add("d-none");
+
+             TitleControl.focus();
+            formId.scrollIntoView({ behavior: "smooth", block: "center" });
         })
         .catch(err => {
             snackbar(err, "error")
@@ -265,6 +276,11 @@ function onupdateEvent() {
 
             submitBtn.classList.remove("d-none");
             updateBtn.classList.add("d-none");
+
+
+            card.scrollIntoView({ behavior: "smooth", block: "center" });
+            card.classList.add("cardScrolle");
+            setTimeout(() => card.classList.remove("cardScrolle"), 1600);
 
             formId.reset();
 
